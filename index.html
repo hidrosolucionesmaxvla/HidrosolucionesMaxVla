@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidrosoluciones MaxVla | Expertos en Agua y Climatización Industrial</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    /* Deep Blue / Tech */
+                            primary: '#1e3a8a', /* Corporate Blue */
+                            light: '#0ea5e9',   /* Cyan / Water pureness */
+                            accent: '#06b6d4',  /* Highlight */
+                            gray: '#f8fafc',    /* Light Steel Gray for backgrounds */
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for nuances Tailwind can't handle purely via classes easily */
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.7)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Smooth reveal animation for elements */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-brand-gray antialiased selection:bg-brand-light selection:text-white">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-light rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-brand-dark">
+                        Hidrosoluciones <span class="text-brand-light">MaxVla</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Inicio</a>
+                    <a href="#servicios" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Servicios</a>
+                    <a href="#nosotros" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Nosotros</a>
+                    <a href="#contacto" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Contacto</a>
+                </nav>
+
+                <!-- CTA Button Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contacto" class="bg-brand-primary hover:bg-brand-light text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Cotizar ahora
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Inicio</a>
+                <a href="#servicios" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Servicios</a>
+                <a href="#nosotros" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Nosotros</a>
+                <a href="#contacto" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Contacto</a>
+                <a href="#contacto" class="block mt-4 text-center bg-brand-primary text-white px-5 py-3 rounded-md font-medium">Cotizar ahora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative pt-20 hero-bg min-h-[90vh] flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-20 lg:py-0 pb-32 md:pb-40">
+            <div class="max-w-3xl fade-in-up">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-brand-light/20 border border-brand-light/30 text-brand-light font-semibold text-sm mb-6 backdrop-blur-sm">
+                    <i class="fa-solid fa-check-circle mr-2"></i> Especialistas Industriales
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                    Soluciones Integrales en <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-blue-200">Agua y Climatización</span> para tu Empresa
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl leading-relaxed">
+                    Aseguramos la continuidad, eficiencia y pureza de los sistemas críticos de su industria. Expertos en torres de enfriamiento, suavizadores y aire acondicionado.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="bg-brand-light hover:bg-brand-accent text-white text-center px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-lg hover:shadow-brand-light/30 transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        Solicitar Cotización <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#servicios" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white text-center px-8 py-4 rounded-full font-semibold text-lg transition-all flex items-center justify-center gap-2">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="servicios" class="py-24 bg-brand-gray relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <h2 class="text-brand-primary font-bold tracking-wider uppercase text-sm mb-2">Nuestra Especialidad</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-4">Servicios Técnicos Especializados</h3>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-brand-primary to-brand-light mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 text-lg">Ofrecemos un catálogo completo de soluciones de mantenimiento, instalación y control preventivo para garantizar el rendimiento óptimo de sus instalaciones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group border border-gray-100 fade-in-up delay-100">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-primary transition-colors duration-300">
+                        <i class="fa-solid fa-industry text-2xl text-brand-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Mantenimiento Preventivo a Torres de Enfriamiento</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Limpieza profunda, revisión de espreas, rellenos e inspección mecánica para asegurar la máxima eficiencia térmica.</p>
+                </div>
+
+                <!-- Service 2 (Unificado) -->
+                <div class="bg-white rounded-2xl p-8 shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group border border-gray-100 fade-in-up delay-200">
+                    <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-light transition-colors duration-300">
+                        <i class="fa-solid fa-faucet-drip text-2xl text-brand-light group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Instalación y Mantenimiento de Suavizadores</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Diseño, instalación y servicio integral de sistemas de ablandamiento. Realizamos regeneración de resinas y limpieza de tanques para proteger sus equipos contra el sarro.</p>
+                </div>
+
+                <!-- Service 3 (Unificado: Análisis y Dosificación) -->
+                <div class="bg-white rounded-2xl p-8 shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group border border-gray-100 fade-in-up delay-300">
+                    <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-light transition-colors duration-300">
+                        <i class="fa-solid fa-vial-circle-check text-2xl text-brand-light group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Análisis de Agua y Dosificación de Químicos</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Estudios fisicoquímicos en sitio y control automatizado con bombas dosificadoras de productos especializados para prevenir la corrosión, incrustación y algas.</p>
+                </div>
+
+                <!-- Service 4 (Anteriormente Aire Acondicionado) -->
+                <div class="bg-white rounded-2xl p-8 shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group border border-gray-100 fade-in-up delay-100">
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-primary transition-colors duration-300">
+                        <i class="fa-solid fa-snowflake text-2xl text-brand-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Instalación y Mantenimiento de Aire Acondicionado</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Especialistas en la instalación de equipos de aire acondicionado, así como pólizas integrales de mantenimiento preventivo y correctivo para garantizar el clima ideal en sistemas industriales y comerciales.</p>
+                </div>
+
+                <!-- Service 5 (Desincrustación de Chillers) -->
+                <div class="bg-white rounded-2xl p-8 shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group border border-gray-100 fade-in-up delay-200">
+                    <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-light transition-colors duration-300">
+                        <i class="fa-solid fa-flask text-2xl text-brand-light group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-3">Desincrustación de Equipos Chiller</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Limpieza química especializada para eliminar sarro e incrustaciones en intercambiadores de calor, restaurando la eficiencia térmica y el flujo óptimo de agua.</p>
+                </div>
+
+                <!-- Service 6 (Filtros) -->
+                <div class="bg-white rounded-2xl p-8 shadow-soft hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group border border-gray-100 fade-in-up delay-300 xl:col-span-2">
+                    <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+                        <div class="w-14 h-14 bg-cyan-50 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-light transition-colors duration-300">
+                            <i class="fa-solid fa-fan text-2xl text-brand-light group-hover:text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brand-dark mb-2">Cambio de Filtros en Manejadoras de Aire</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed">Suministro y reemplazo de filtros (plisados, bolsa, absolutos HEPA) en UMA's. Aseguramos la calidad del aire interior (IAQ) cumpliendo normativas de cuartos limpios, hospitales e industria alimentaria. Mejora el flujo de aire y reduce el consumo energético de tus motores.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section id="nosotros" class="py-24 bg-brand-dark relative overflow-hidden">
+        <!-- Abstract background pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M0 40V0H40" fill="none" stroke="currentColor" stroke-width="1"></path>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)"></rect>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div class="fade-in-up">
+                    <h2 class="text-brand-light font-bold tracking-wider uppercase text-sm mb-2">Por qué elegirnos</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6">Su Aliado Estratégico en Operaciones Críticas</h3>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">En Hidrosoluciones MaxVla, entendemos que detener la producción no es una opción. Combinamos tecnología, química y un servicio al cliente excepcional para brindar resultados medibles e inmediatos.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-light">
+                                <i class="fa-solid fa-award text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-xl mb-1">Más de 15 Años de Experiencia</h4>
+                                <p class="text-gray-400 text-sm">Trayectoria comprobada resolviendo desafíos complejos en el sector industrial.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-light">
+                                <i class="fa-solid fa-users-gear text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-xl mb-1">Personal Altamente Capacitado</h4>
+                                <p class="text-gray-400 text-sm">Técnicos certificados bajo estrictas normas de seguridad y calidad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-light">
+                                <i class="fa-solid fa-stopwatch text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-xl mb-1">Atención Rápida y Efectiva</h4>
+                                <p class="text-gray-400 text-sm">Tiempos de respuesta óptimos para evitar paros en su línea de producción.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 text-brand-light">
+                                <i class="fa-solid fa-ruler-combined text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-xl mb-1">Soluciones a la Medida</h4>
+                                <p class="text-gray-400 text-sm">Diagnósticos precisos para diseñar el tratamiento exacto que su planta necesita.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4 relative fade-in-up delay-200">
+                    <img src="quimica.png.png" onerror="this.onerror=null; this.src='https://placehold.co/1000x800/1e3a8a/ffffff?text=Tu+Foto+Local+1';" alt="Análisis químico de agua" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    <img src="tecnico.jpg.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1000x800/0ea5e9/ffffff?text=Tu+Foto+Local+2';" alt="Técnico de aire acondicionado" class="rounded-2xl shadow-lg w-full h-64 object-cover translate-y-8">
+                    <!-- Decorator -->
+                    <div class="absolute -z-10 w-40 h-40 bg-brand-primary rounded-full blur-3xl opacity-50 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contacto" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col lg:flex-row">
+                
+                <!-- Contact Info Panel -->
+                <div class="lg:w-2/5 bg-gradient-to-br from-brand-primary to-brand-dark p-10 lg:p-14 text-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">¿Listo para optimizar sus sistemas?</h3>
+                        <p class="text-blue-100 mb-10 leading-relaxed">Contáctenos hoy mismo para agendar una visita técnica o solicitar una cotización personalizada sin compromiso.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200">Llámenos</p>
+                                    <p class="font-semibold text-lg">+52 (55) 1234-5678</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200">Envíenos un email</p>
+                                    <p class="font-semibold text-lg">hidrosolucionesmaxvla@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-200">Visítenos</p>
+                                    <p class="font-semibold">Col. Las Granjas, Tuxtla Gutierrez, Chiapas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12 pt-8 border-t border-white/20">
+                        <p class="text-sm text-blue-200 mb-4">Síguenos en redes sociales:</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-light transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-light transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-light transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:w-3/5 p-10 lg:p-14">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6">Envíenos un mensaje</h3>
+                    <form id="contactForm" class="space-y-6" onsubmit="event.preventDefault(); showSuccessMessage();">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre Completo *</label>
+                                <input type="text" id="nombre" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-gray-50 focus:bg-white">
+                            </div>
+                            <div>
+                                <label for="empresa" class="block text-sm font-medium text-gray-700 mb-1">Empresa / Industria *</label>
+                                <input type="text" id="empresa" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-gray-50 focus:bg-white">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico *</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-gray-50 focus:bg-white">
+                            </div>
+                            <div>
+                                <label for="telefono" class="block text-sm font-medium text-gray-700 mb-1">Teléfono</label>
+                                <input type="tel" id="telefono" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-gray-50 focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="servicio" class="block text-sm font-medium text-gray-700 mb-1">Servicio de Interés</label>
+                            <select id="servicio" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-gray-50 focus:bg-white">
+                                <option value="">Seleccione una opción...</option>
+                                <option value="torres">Mantenimiento Torres de Enfriamiento</option>
+                                <option value="suavizadores">Suavizadores de Agua (Instalación/Mantenimiento)</option>
+                                <option value="analisis_quimicos">Análisis de Agua y Dosificación Química</option>
+                                <option value="climatizacion">Aire Acondicionado</option>
+                                <option value="desincrustacion">Desincrustación de Equipos Chiller</option>
+                                <option value="filtros">Cambio de Filtros (Manejadoras)</option>
+                                <option value="otro">Otro / Consultoría general</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-1">Mensaje o Detalles del Proyecto</label>
+                            <textarea id="mensaje" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-light focus:border-brand-light outline-none transition-all bg-gray-50 focus:bg-white resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-primary hover:bg-brand-dark text-white font-bold py-4 px-6 rounded-lg transition-colors duration-300 shadow-md flex justify-center items-center gap-2">
+                            <span>Enviar Solicitud</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+
+                        <!-- Success Message Box (Hidden initially) -->
+                        <div id="successMessage" class="hidden mt-4 p-4 bg-green-50 text-green-700 rounded-lg border border-green-200 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check mt-1"></i>
+                            <div>
+                                <p class="font-bold">¡Mensaje enviado con éxito!</p>
+                                <p class="text-sm">Un experto de nuestro equipo se pondrá en contacto con usted a la brevedad.</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-droplet text-brand-light"></i>
+                <span class="font-bold text-white tracking-tight">
+                    Hidrosoluciones MaxVla
+                </span>
+            </div>
+            
+            <p class="text-sm text-center md:text-left">
+                &copy; <span id="currentYear"></span> Hidrosoluciones MaxVla. Todos los derechos reservados.
+            </p>
+            
+            <div class="flex space-x-6 text-sm">
+                <a href="#" class="hover:text-white transition-colors">Aviso de Privacidad</a>
+                <a href="#" class="hover:text-white transition-colors">Términos de Servicio</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.replace('bg-white/95', 'bg-white/100');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('bg-white/100', 'bg-white/95');
+            }
+        });
+
+        // Simulated form submission
+        function showSuccessMessage() {
+            const successBox = document.getElementById('successMessage');
+            const form = document.getElementById('contactForm');
+            
+            successBox.classList.remove('hidden');
+            
+            // Reset form fields
+            setTimeout(() => {
+                form.reset();
+                setTimeout(() => {
+                    successBox.classList.add('hidden');
+                }, 5000); // Hide success message after 5 seconds
+            }, 500);
+        }
+    </script>
+</body>
+</html>
